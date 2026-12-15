@@ -1,0 +1,8 @@
+{
+ "skill_name": "szyman-revoice-merge",
+ "evals": [
+  {"id": 1, "prompt": "mam temp/ElevenLabs_me.mp3 - to odpowiedzi rozmówcy z temp/vo.m4a przerobione w elevenlabs na mój głos. wstaw mój głos w te miejsca w całym vo.m4a, dziennikarz ma zostać oryginalny. podział na mówców masz w reels/szyman-street/data/spans.json",
+   "expected_output": "Full-length dialogue (59.977 s) with the journalist original and the ElevenLabs voice in the interviewee's spans; offset ~20-40 ms detected; per-span gains reported; room tone under the new voice; verified by re-transcription.",
+   "files": ["temp/vo.m4a", "temp/ElevenLabs_me.mp3"]}
+ ]
+}

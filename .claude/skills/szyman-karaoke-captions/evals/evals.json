@@ -1,0 +1,11 @@
+{
+ "skill_name": "szyman-karaoke-captions",
+ "evals": [
+  {"id": 1, "prompt": "dodaj do temp/my_reel.mp4 napisy w stylu tiktoka, słowa mają się zapalać na zielono jak lecą, delikatne animacje",
+   "expected_output": "captions JSON + contact sheet reviewed before rendering + 1080x1920 MP4 with audio, words lighting up in green on their onsets, 1-3 word chunks placed above the platform UI zone.",
+   "files": ["temp/my_reel.mp4"]},
+  {"id": 2, "prompt": "zrób napisy do temp/my_reel.mp4 ale niech świeci się tylko aktualne słowo, na żółto, i daj je trochę wyżej niż zwykle",
+   "expected_output": "Same pipeline with mode active, a yellow accent and a higher top position; sheet checked; rendered MP4.",
+   "files": ["temp/my_reel.mp4"]}
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "szyman-style-copy",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "https://www.instagram.com/reel/XXXX/ skopiuj styl tej rolki, chcę to samo z moimi zdjęciami z folderu, napis po polsku. Zdjęcia wrzucę później, przygotuj placeholdery.",
+      "expected_output": "Asks at most one round of questions (material, words, sound), downloads to reels/<slug>/src, runs npx hyperframes measure probe/events --map/frames, writes a numeric style breakdown in README before code, builds reels/<slug>/hf (HyperFrames project, GSAP from tools/lib) + 02_photos.py with numbered placeholders and rename log, shows one board (snapshot + tools/sheet.py) and the npx hyperframes diff cut numbers, stops before the full render, reports in Polish with differences and untested items.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "w reels/this-is-my-work zdjęcia wchodzą trochę za wcześnie w porównaniu z oryginałem, sprawdź timing i popraw",
+      "expected_output": "Runs npx hyperframes diff reels/this-is-my-work/src/reel.mp4 reels/this-is-my-work/hf, reads missed/extra cuts, looks at the frames around them (measure frames --range, snapshot --at), finds the frame-0 offset, fixes timeline generation in 01_timeline.py (not hand-edited frames), re-runs the board and the diff, reports matched cuts before/after; does not re-render without saying so.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Mam rolkę src/reel.mp4 w reels/kinetic-type/ z napisami które wjeżdżają z boku w rytm muzyki. Rozbierz mi ten styl na liczby, jeszcze nic nie buduj.",
+      "expected_output": "Only analysis: measure probe, events --map, frames --events and --range strips of the moves, measure curve for each move's ease and duration, measure ink for the text, colours, npx hyperframes audio onsets/beats against the moves; writes the Style breakdown section; builds nothing.",
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080, height=1920">
+<!-- Word-by-word captions over a video: the template tools/captions/render.mjs fills into a HyperFrames project
+     ({{...}} placeholders). Every caption chunk is a timed group in the markup; one paused GSAP timeline animates them.
+     Data: {"accent": "#11F431", "mode": "fill" | "active", "style": {"top", "size", "font", "stroke", "width"}, "chunks": [...]}
+     mode "fill" (default): words stay accent once spoken; "active": only the word being spoken is accent (classic TikTok).
+     A chunk pops in (scale + lift, 160 ms, back.out 1.6), each word lights up at its t0 with a small pop (7 %, 220 ms),
+     and the chunk leaves (120 ms) only when a pause follows it; otherwise the next chunk replaces it. -->
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Caption"; src: url("assets/fonts/Montserrat-VF.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-VF.ttf") format("truetype"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#src { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 1; }
+.cg { position: absolute; inset: 0; z-index: 2; overflow: visible; }
+.box { position: absolute; left: 50px; right: 50px; display: flex; flex-direction: column; align-items: center; opacity: 0; }
+.line { max-width: {{WIDTH}}px; text-align: center; font-family: "{{FONT}}", sans-serif; font-weight: 900; font-size: {{SIZE}}px;
+        line-height: 1.04; letter-spacing: 0.005em; text-transform: uppercase; color: #fff; -webkit-font-smoothing: antialiased;
+        -webkit-text-stroke: {{STROKE}}; paint-order: stroke fill;
+        text-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 22px rgba(0, 0, 0, 0.45); }
+.w { display: inline-block; transform-origin: 50% 85%; margin: 0 0.24em; color: #fff; }
+.emoji { height: 96px; margin-top: 10px; font-size: 84px; line-height: 96px; opacity: 0;
+         font-family: "Noto Color Emoji", sans-serif; transform-origin: 50% 70%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-fps="{{FPS}}" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+  <video id="src" class="clip" src="assets/{{VIDEO}}" data-start="0" data-duration="{{DUR}}" data-track-index="0" data-has-audio="true"></video>
+{{CHUNKS}}
+</div>
+<script id="caption-data" type="application/json">{{DATA}}</script>
+<script>
+  const D = JSON.parse(document.getElementById('caption-data').textContent);
+  const tl = gsap.timeline({ paused: true });
+  D.chunks.forEach((c, i) => {
+    const g = document.getElementById('c' + i), box = g.querySelector('.box'), spans = g.querySelectorAll('.w');
+    tl.fromTo(box, { opacity: 0 }, { opacity: 1, duration: 0.04, ease: 'none' }, c.show);
+    tl.fromTo(box, { y: 18, scale: 0.86 }, { y: 0, scale: 1, duration: 0.16, ease: 'back.out(1.6)' }, c.show);
+    if (c.gapAfter) tl.to(box, { opacity: 0, y: -10, scale: 0.94, duration: 0.12, ease: 'power2.out' }, c.hide - 0.12);
+    c.words.forEach((w, k) => {
+      tl.fromTo(spans[k], { color: '#ffffff' }, { color: D.accent, duration: 0.07, ease: 'none', immediateRender: false }, w.t0);
+      tl.to(spans[k], { scale: 1.07, y: -6, duration: 0.11, ease: 'sine.out', yoyo: true, repeat: 1 }, w.t0);
+      if (D.mode === 'active' && k + 1 < c.words.length) tl.set(spans[k], { color: '#ffffff' }, c.words[k + 1].t0);
+    });
+    if (c.emoji != null) {
+      const e = g.querySelector('.emoji');
+      tl.set(e, { opacity: 1 }, c.emoji);
+      tl.fromTo(e, { scale: 0 }, { scale: 1, duration: 0.28, ease: 'back.out(1.6)' }, c.emoji);
+      tl.fromTo(e, { rotation: -10 }, { rotation: 0, duration: 0.28, ease: 'power2.out' }, c.emoji);
+    }
+  });
+  tl.set({}, {}, {{DUR}});
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

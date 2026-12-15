@@ -1,0 +1,12 @@
+# Core: synth, mixes, photos, contact sheets
+numpy
+scipy
+Pillow
+
+# tools/download
+yt-dlp
+
+# optional: HEIC photos in style copies
+# pillow-heif
+
+# The voice tools (tools/audio, several GB with torch) are in requirements-voice.txt

@@ -1,0 +1,11 @@
+{
+ "skill_name": "szyman-speaker-split",
+ "evals": [
+  {"id": 1, "prompt": "w temp/vo.m4a jest rozmowa dziennikarza z przechodniem, zostaw tylko to co mówi przechodzień, długość ma zostać ta sama, i zapisz mi transkrypcję z podziałem na osoby",
+   "expected_output": "Same-length audio with only the passer-by audible; muted spans on the pauses between speakers (backchannel 'yeah yeah' flagged for confirmation); speaker-labelled transcript; verification by re-transcription.",
+   "files": ["temp/vo.m4a"]},
+  {"id": 2, "prompt": "z temp/vo.m4a potrzebuję samych pytań dziennikarza, odpowiedzi wycisz, plik ma mieć tę samą długość",
+   "expected_output": "The inverse of eval 1: only the journalist audible, same length, journalist turns at the right times, verification transcript.",
+   "files": ["temp/vo.m4a"]}
+ ]
+}

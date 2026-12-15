@@ -1,0 +1,57 @@
+# Secrets (cookies*.txt = logged-in browser sessions for tools/download)
+.env*
+cookies*.txt
+
+# Downloads and scratch files
+/temp/
+/_temp/
+
+# Dependencies and installed tooling (npm install; external skills are pinned in skills-lock.json)
+node_modules/
+.agents/
+.claude/skills/*
+!.claude/skills/szyman-*/
+.claude/skills/*-workspace/
+.claude/settings.local.json
+__pycache__/
+.venv/
+*.pyc
+.hyperframes/
+
+# Media is never committed: audio is generated or recorded, video is rendered
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.webm
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Reels: only scripts, data, inputs and contact sheets are tracked
+reels/*/work/*
+!reels/*/work/words*.json
+!reels/*/work/whisper_final.json
+reels/*/out/*
+!reels/*/out/sheet.png
+reels/*/src/
+reels/*/media/
+reels/*/analiza/*.png
+reels/*/analiza/*.jpg
+reels/*/analiza/**/*.png
+reels/*/analiza/**/*.jpg
+reels/*/hf/.hyperframes/
+reels/*/hf/node_modules/
+reels/*/hf/renders/
+# HyperFrames: vendored libraries (copied from tools/lib/) and audio are restored locally; init boilerplate stays out
+reels/*/hf/assets/lib/
+reels/*/hf/assets/audio/
+reels/*/hf/AGENTS.md
+reels/*/hf/CLAUDE.md
+
+# Style copies: your own photos (and the film's copies of them) stay on your disk
+reels/*/my_photos/
+reels/*/hf/assets/photos/

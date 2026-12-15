@@ -1,0 +1,5 @@
+# Voice: transcription (faster-whisper) and word alignment / speaker labels (torchaudio MMS, wav2vec2)
+# Used by tools/audio and the skills szyman-speaker-split, szyman-revoice-merge, szyman-karaoke-captions.
+faster-whisper
+torch
+torchaudio

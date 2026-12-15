@@ -1,0 +1,12 @@
+{
+  "name": "claude-motion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code-driven 9:16 reels made with Claude Code and HyperFrames: tools, rules and skills",
+  "type": "commonjs",
+  "scripts": {
+    "setup": "node tools/install-skills.mjs claude-code",
+    "setup:codex": "node tools/install-skills.mjs codex"
+  },
+  "license": "MIT"
+}
