@@ -83,7 +83,7 @@ Stop and wait for the user's answer.
    `references/polish-vo.md`).
 3. **Measure the length:**
    ```bash
-   python .claude/skills/szyman-reel-script/scripts/vo_length.py reels/<slug>/vo_elevenlabs.txt
+   python .agents/skills/szyman-reel-script/scripts/vo_length.py reels/<slug>/vo_elevenlabs.txt
    ```
    It estimates every sentence and paragraph at 5.5 / 6.0 / 6.5 syllables per second, with 0.2 s gaps, and lints the
    text (leftover digits, dashes, fragments, very long sentences). Trim until the 6.0 estimate is at most the target

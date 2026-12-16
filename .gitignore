@@ -8,10 +8,13 @@ cookies*.txt
 
 # Dependencies and installed tooling (npm install; external skills are pinned in skills-lock.json)
 node_modules/
-.agents/
-.claude/skills/*
-!.claude/skills/szyman-*/
-.claude/skills/*-workspace/
+# Only the studio's Codex skills belong in version control.
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/szyman-*/
+/.agents/skills/*-workspace/
+/.claude/skills/
 .claude/settings.local.json
 __pycache__/
 .venv/

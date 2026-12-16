@@ -2,7 +2,7 @@
 // Each source is pulled at its latest version; `npx skills add` records it in skills-lock.json.
 // Usage: node tools/install-skills.mjs [claude-code|codex]   (or: npm run setup / npm run setup:codex)
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, readdirSync } from "node:fs";
+import { cpSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const AGENTS = ["claude-code", "codex"];
@@ -26,14 +26,14 @@ for (const [repo, skill] of SOURCES) {
   execSync(`npx -y skills add ${repo} --skill "${skill}" --agent ${agent} -y`, { stdio: "inherit" });
 }
 
-// Codex reads project skills from .agents/skills (gitignored); the studio's own skills live in .claude/skills.
-// They are copied, not linked (symlinks need extra rights on Windows): run this again after editing one.
-if (agent === "codex") {
-  const src = ".claude/skills";
-  const dst = ".agents/skills";
-  for (const name of readdirSync(src).filter((n) => n.startsWith("szyman-"))) {
+// Codex reads the tracked originals directly. Claude Code gets local copies on setup.
+if (agent === "claude-code") {
+  const src = ".agents/skills";
+  const dst = ".claude/skills";
+  for (const entry of readdirSync(src, { withFileTypes: true })) {
+    const { name } = entry;
+    if (!entry.isDirectory() || !name.startsWith("szyman-") || name.endsWith("-workspace")) continue;
     cpSync(join(src, name), join(dst, name), { recursive: true, force: true });
     console.log(`copied ${src}/${name} -> ${dst}/${name}`);
   }
-  if (!existsSync(dst)) console.error(`warning: ${dst} was not created`);
 }

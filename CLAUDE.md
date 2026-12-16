@@ -1,5 +1,8 @@
 # Motion studio rules
 
+The studio's `szyman-*` skills live in `.agents/skills/`. Edit those originals. Claude Code uses local
+copies in `.claude/skills/` after `npm run setup`. If a copy is missing or outdated, read the original.
+
 ## Render contract
 - **Build and render every new or reworked film in HyperFrames.** Start with the `/hyperframes` skill and put the
   project in the film's own folder (`reels/<slug>/hf/`); render with `npx hyperframes render`. HyperFrames is the only
