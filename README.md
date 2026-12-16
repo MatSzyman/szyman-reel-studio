@@ -1,204 +1,255 @@
 <p align="center">
-  <img src="brand/logo/logo.svg" width="140" alt="Szyman Reels Studio logo">
+  <img src="brand/logo/logo.svg" width="140" alt="Logo Szyman Reels Studio">
 </p>
 
 <h1 align="center">Szyman Reels Studio</h1>
 
 <p align="center">
-  <b>Code-driven vertical films, directed by an agent.</b><br>
-  9:16 reels built from HTML, GSAP and Three.js, rendered frame by frame with HyperFrames.
+  <b>Twórz pionowe rolki 9:16 w Claude Code lub Codexie.</b><br>
+  Sceny powstają w HTML i Three.js, animacje w GSAP, a HyperFrames renderuje film klatka po klatce.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-E1306C?style=flat-square" alt="MIT licence"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-E1306C?style=flat-square" alt="Licencja MIT"></a>
   <a href="https://hyperframes.heygen.com"><img src="https://img.shields.io/badge/HyperFrames-0.10.46-F56040?style=flat-square" alt="HyperFrames 0.10.46"></a>
-  <img src="https://img.shields.io/badge/node-20%2B-FCAF45?style=flat-square" alt="Node 20+">
+  <img src="https://img.shields.io/badge/node-20%2B-FCAF45?style=flat-square" alt="Node.js 20 lub nowszy">
   <img src="https://img.shields.io/badge/python-3.12-C13584?style=flat-square" alt="Python 3.12">
-  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-ready-5851DB?style=flat-square" alt="Claude Code ready"></a>
+  <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-gotowe-5851DB?style=flat-square" alt="Gotowe do pracy z Claude Code"></a>
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#how-a-film-is-made">How a film is made</a> ·
-  <a href="#skills">Skills</a> ·
-  <a href="#tools">Tools</a> ·
-  <a href="#manual-setup">Manual setup</a> ·
-  <a href="#licence">Licence</a>
+  <a href="#szybki-start">Szybki start</a> ·
+  <a href="#jak-powstaje-rolka">Jak powstaje rolka</a> ·
+  <a href="#umiejętności-agenta">Umiejętności agenta</a> ·
+  <a href="#narzędzia">Narzędzia</a> ·
+  <a href="#instalacja-ręczna">Instalacja ręczna</a> ·
+  <a href="#licencja">Licencja</a>
 </p>
 
 ---
 
-Every film here is a **pure function of time**: HTML, CSS and Three.js scenes that a renderer seeks frame by frame and
-encodes to MP4. Voice timings, synthesized sound, captions and checks are scripts. [Claude Code](https://claude.com/claude-code)
-drives the whole pipeline through the rules in [`CLAUDE.md`](CLAUDE.md) and the skills in `.claude/skills/`.
+Opisz pomysł na rolkę lub podaj link do filmu, którego styl chcesz wykorzystać. Agent pomoże Ci napisać scenariusz,
+dopasować animacje do nagrania i przygotować dźwięk oraz napisy. **Przed wyrenderowaniem filmu zobaczysz planszę
+z kluczowymi kadrami** i zdecydujesz, czy coś zmienić.
 
-| | |
+Każda klatka zależy wyłącznie od czasu na osi animacji. Dzięki temu możesz podejrzeć dowolny moment filmu
+bez odtwarzania go od początku.
+
+| Element | Zasady studia |
 |---|---|
-| **Format** | 1080×1920, 30 fps H.264 (CRF 16), or 60 fps HEVC 10-bit |
-| **Motion** | one paused GSAP timeline per scene, seeded noise only, real 3D where the style has depth |
-| **Sound** | score and SFX synthesized in code, hits on the measured beat grid, −14 LUFS |
-| **Review** | one board of key moments before every render, no endless critic loops |
+| Obraz | 1080 × 1920 px, H.264 przy 30 kl./s (CRF 16) lub 10-bitowy HEVC przy 60 kl./s |
+| Kompozycja | Co najmniej 130 px odstępu od lewej i prawej krawędzi dla napisów i grafiki |
+| Animacja | Jedna wstrzymana oś czasu GSAP na kompozycję, stałe ziarno losowości, sceny 3D w Three.js |
+| Dźwięk | Muzyka i efekty generowane w kodzie, akcenty dopasowane do rytmu, głośność −14 LUFS w gotowym pliku stereo |
 
-## Quick start
+## Szybki start
 
-Open [Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex) in the folder where the
-repo should go and paste the prompt below. It clones the repo and runs the first-use setup with the repo's own commands.
+Otwórz [Claude Code](https://claude.com/claude-code) lub [Codex](https://github.com/openai/codex) w katalogu,
+w którym chcesz umieścić repozytorium. Wklej poniższe polecenie. Jeśli masz już lokalną kopię projektu,
+przejdź do [instalacji ręcznej](#instalacja-ręczna) i pomiń klonowanie.
 
 ```text
-Clone https://github.com/MatSzyman/szyman-reel-studio and set it up for first use:
-1. git clone https://github.com/MatSzyman/szyman-reel-studio.git, then work inside szyman-reel-studio/.
-2. Check the prerequisites: git, Node 20+, ffmpeg and ffprobe on PATH, Python 3.12. Don't install system
-   software yourself: if something is missing, give me the install command for my OS and wait.
-3. Install the agent skills: `npm run setup` if you are Claude Code, `npm run setup:codex` if you are Codex.
-4. Python: create .venv in the repo and install requirements.txt into it. Ask me before installing
-   requirements-voice.txt (torch and faster-whisper, several GB, only needed for the voice tools).
-5. Run `npx --yes hyperframes@0.10.46 browser ensure`, then `npx --yes hyperframes@0.10.46 doctor`.
-6. Read README.md, CLAUDE.md and reels/CLAUDE.md. Report what is installed, what failed and which optional
-   checks are missing. Don't start a film and don't commit anything.
-7. Tell me to restart you inside szyman-reel-studio/, so its rules and skills load.
+Przygotuj Szyman Reels Studio do pierwszego uruchomienia.
+
+1. Sprawdź, czy mam Git, Node.js 20 lub nowszy, Pythona 3.12 oraz ffmpeg i ffprobe w PATH.
+   Jeśli czegoś brakuje, podaj polecenie instalacji dla mojego systemu i poczekaj.
+2. Wykonaj git clone https://github.com/MatSzyman/szyman-reel-studio.git i przejdź do szyman-reel-studio/.
+   Przeczytaj AGENTS.md, CLAUDE.md, reels/CLAUDE.md oraz README.md.
+3. Zainstaluj umiejętności agenta. W Claude Code użyj npm run setup, a w Codexie npm run setup:codex.
+4. Utwórz środowisko .venv w katalogu projektu i zainstaluj w nim pakiety z requirements.txt.
+   Zanim zainstalujesz requirements-voice.txt, zapytaj mnie o zgodę. Pakiety do obróbki głosu
+   (m.in. torch i faster-whisper) zajmują kilka GB.
+5. Uruchom kolejno npx --yes hyperframes@0.10.46 browser ensure i npx --yes hyperframes@0.10.46 doctor.
+6. Podsumuj, co udało się zainstalować, co się nie powiodło i które opcjonalne testy pominięto.
+   Nie rozpoczynaj pracy nad filmem ani nie twórz commitów.
+7. Przypomnij mi o ponownym uruchomieniu agenta w katalogu szyman-reel-studio/.
 ```
 
 > [!IMPORTANT]
-> Restart the agent inside `szyman-reel-studio/` once setup is done. The studio rules and skills only load from there.
+> Po instalacji uruchom agenta ponownie w katalogu `szyman-reel-studio/`, aby wczytał zasady i umiejętności studia.
 
-## How a film is made
+## Jak powstaje rolka
 
 ```mermaid
 flowchart LR
-    A[Brief or<br>reference reel] --> B[Script<br>and voice]
-    B --> C["HyperFrames project<br>reels/slug/hf/"]
-    C --> D[One board of<br>key moments]
-    D -->|your approval| E[One full render<br>MP4]
-    D -.->|fixes| C
+    A["Pomysł lub<br>przykładowa rolka"] --> B["Scenariusz<br>i nagranie głosu"]
+    B --> C["Projekt HyperFrames<br>reels/slug/hf/"]
+    C --> D["Plansza z kluczowymi<br>kadrami"]
+    D -->|Akceptacja| E["Gotowy film<br>MP4"]
+    D -.->|Poprawki| C
 ```
 
-Open Claude Code in the repo root and describe the film. Claude starts from the `/hyperframes` skill, builds the
-project in `reels/<slug>/hf/`, shows **one board of key moments** and waits for your approval before the full render.
+Uruchom agenta w katalogu głównym projektu. Na początek możesz wkleić takie polecenie.
 
-**Render by hand**, from the film's `hf/` folder:
+```text
+Przygotuj 30-sekundową rolkę po polsku o tym, dlaczego na nagraniach słyszymy własny głos inaczej.
+Zaproponuj pierwsze zdanie, plan scen i źródła. Zanim napiszesz tekst dla lektora, poczekaj na moją akceptację.
+```
+
+Każda rolka ma własny katalog `reels/<slug>/`. Zamiast `<slug>` wpisz krótką nazwę, np. `wlasny-glos`.
+Agent zaczyna pracę nad animacją od `/hyperframes` i tworzy projekt w podkatalogu `hf/`.
+Po przygotowaniu wszystkich scen pokazuje jedną planszę z kadrami ze scen i przejść.
+Po Twojej akceptacji renderuje film raz, zapisuje go w `out/` i podaje ścieżkę oraz czas trwania.
+
+Jeśli chcesz samodzielnie wyrenderować gotowy projekt, uruchom poniższe polecenie w katalogu `hf/` danej rolki.
+Możesz zmienić nazwę pliku `rolka.mp4`.
 
 ```sh
-npx hyperframes render --browser-gpu --quality delivery --crf 16 -w 4 -o ../out/<name>.mp4
+npx hyperframes render --browser-gpu --quality delivery --crf 16 -w 4 -o ../out/rolka.mp4
 ```
 
 > [!TIP]
-> For 60 fps, render a near-lossless master and encode it to HEVC 10-bit: it comes out smaller than the 30 fps
-> H.264 file. The recipe is in [`reels/CLAUDE.md`](reels/CLAUDE.md), section "HyperFrames".
+> Przy 60 kl./s najpierw wyrenderuj plik wzorcowy z minimalną utratą jakości, a następnie zakoduj go w 10-bitowym HEVC.
+> Polecenia znajdziesz w sekcji [HyperFrames](reels/CLAUDE.md#hyperframes).
 
-## Skills
+## Umiejętności agenta
 
-The studio's own skills live in `.claude/skills/`. They reply in your language and also trigger on Polish requests.
+Umiejętności to zestawy instrukcji, które agent dobiera do zadania. Swoje zadanie możesz opisać po polsku.
+Własne umiejętności studia znajdziesz w [`.claude/skills/`](.claude/skills/).
 
-| skill | use it when you want to… |
+| Umiejętność | Co robi |
 |---|---|
-| `szyman-reel-script` | write a Polish explainer reel script: concept and beats first, then a voiceover with sources and a TTS-ready text |
-| `szyman-style-copy` | give it a reel (Instagram link or file) and your photos, clips and words: it measures the reel with `npx hyperframes measure` and renders your reel in that style |
-| `szyman-karaoke-captions` | burn TikTok-style word-by-word captions onto a video |
-| `szyman-speaker-split` | find who speaks when and keep or mute one speaker |
-| `szyman-revoice-merge` | put a re-voiced take (e.g. ElevenLabs) back into the original dialogue |
+| [`szyman-reel-script`](.claude/skills/szyman-reel-script/SKILL.md) | Proponuje pomysł i plan rolki edukacyjnej, a następnie pisze polski tekst dla lektora, podaje źródła i przygotowuje wersję do syntezy mowy. |
+| [`szyman-style-copy`](.claude/skills/szyman-style-copy/SKILL.md) | Analizuje montaż przykładowej rolki z Instagrama lub z pliku za pomocą `npx hyperframes measure`. Tworzy film w tym stylu z Twoich zdjęć, ujęć i tekstów. |
+| [`szyman-karaoke-captions`](.claude/skills/szyman-karaoke-captions/SKILL.md) | Wtapia w obraz napisy, które podświetlają kolejne słowa w rytm wypowiedzi. |
+| [`szyman-speaker-split`](.claude/skills/szyman-speaker-split/SKILL.md) | Rozpoznaje, kiedy mówi każda z osób. Pozwala wyciszyć wybranego rozmówcę lub zostawić tylko jego głos. |
+| [`szyman-revoice-merge`](.claude/skills/szyman-revoice-merge/SKILL.md) | Wstawia do oryginalnego dialogu nową wersję wypowiedzi, np. nagranie przetworzone w ElevenLabs. |
 
 <details>
-<summary><b>External skills</b> installed by <code>npm run setup</code></summary>
-<br>
+<summary><b>Umiejętności zewnętrzne i ich źródła</b></summary>
 
-External skills are not copied into this repo: each stays under its own repository's licence. `npm run setup` runs
-`tools/install-skills.mjs`, which installs the latest version of each into `.claude/skills/` (gitignored) and records
-it in `skills-lock.json`. `npm run setup:codex` installs them into `.agents/skills/` for Codex and copies the
-`szyman-*` skills next to them.
+Skrypt [`tools/install-skills.mjs`](tools/install-skills.mjs) pobiera najnowsze wersje umiejętności zewnętrznych
+i zapisuje informacje o nich w `skills-lock.json`. Każdy zestaw zachowuje licencję swojego repozytorium.
 
-| source | skills |
+- `npm run setup` instaluje umiejętności dla Claude Code w `.claude/skills/`.
+- `npm run setup:codex` instaluje je dla Codexa w `.agents/skills/` i kopiuje tam również katalogi `szyman-*`.
+  Po zmianie instrukcji źródłowych w `.claude/skills/` uruchom tę komendę ponownie, aby odświeżyć kopie.
+
+| Źródło | Umiejętności |
 |---|---|
-| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `hyperframes` (entry point for every film: it installs the workflow a film needs), `hyperframes-cli`, `hyperframes-registry`, `media-use`, `slideshow`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `motion-doctrine`, `seam-craft`, `cut-the-curve`, `captions-overlay`, `oversized-cursor`, `changelog-video`, `agent-wrapped` |
-| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance`, `gsap-scrolltrigger`, `gsap-react`, `gsap-frameworks`: the GSAP API that HyperFrames timelines are written in |
-| [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) | `higgsfield-generate`, `-soul-id`, `-video-explainer`, `-brandkit`, `-product-photoshoot`, `-marketplace-cards`, `-youtube-thumbnail`, `-websites`, `-faceless-video` |
-| others | `skill-creator` (anthropics/skills), `find-skills` (vercel-labs/skills), `caveman` (juliusbrussee/caveman) |
+| [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `slideshow`, `figma`, `remotion-to-hyperframes`, `reverse-any-video`, `style-sampling`, `motion-doctrine`, `seam-craft`, `cut-the-curve`, `captions-overlay`, `oversized-cursor`, `changelog-video`, `agent-wrapped` |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills) | `gsap-core`, `gsap-timeline`, `gsap-plugins`, `gsap-utils`, `gsap-performance`, `gsap-scrolltrigger`, `gsap-react`, `gsap-frameworks` |
+| [higgsfield-ai/skills](https://github.com/higgsfield-ai/skills) | `higgsfield-generate`, `higgsfield-soul-id`, `higgsfield-video-explainer`, `higgsfield-brandkit`, `higgsfield-product-photoshoot`, `higgsfield-marketplace-cards`, `higgsfield-youtube-thumbnail`, `higgsfield-websites`, `higgsfield-faceless-video` |
+| Pozostałe źródła | [`skill-creator`](https://github.com/anthropics/skills), [`find-skills`](https://github.com/vercel-labs/skills), [`caveman`](https://github.com/juliusbrussee/caveman) |
 
 </details>
 
-## Tools
+## Narzędzia
 
-| path | what it does |
+| Ścieżka | Zastosowanie |
 |---|---|
-| `tools/audio/` | Whisper transcription, MMS word alignment, speaker labels, muting one speaker, merging a re-voiced take |
-| `tools/captions/` | word-by-word karaoke captions burned onto any video (a generated HyperFrames project) |
-| `tools/motion/` | voice edit, synthesized SFX and mix |
-| `tools/download/` | reference downloaders (yt-dlp): Instagram video and audio, LinkedIn posts; everything lands in `temp/` |
-| `tools/sheet.py` | one contact sheet from `npx hyperframes snapshot` frames (the one review board) |
-| `tools/synth.py` | the small numpy synth the scores are built from |
-| `tools/lib/` | GSAP, copied into the projects the tools generate |
+| [`tools/audio/`](tools/audio/) | Transkrypcja w Whisperze, ustalanie czasu wypowiadania słów za pomocą MMS, oznaczanie rozmówców, wyciszanie i podmiana głosu |
+| [`tools/captions/`](tools/captions/) | Generowanie projektu HyperFrames i wtapianie napisów z podświetlaniem słów |
+| [`tools/motion/`](tools/motion/README.md) | Montaż głosu, synteza efektów dźwiękowych i miksowanie ścieżek |
+| [`tools/download/`](tools/download/) | Pobieranie materiałów z Instagrama i LinkedIna do katalogu `temp/` za pomocą yt-dlp |
+| [`tools/sheet.py`](tools/sheet.py) | Łączenie klatek z `npx hyperframes snapshot` w jedną planszę do oceny filmu |
+| [`tools/synth.py`](tools/synth.py) | Syntezator do tworzenia muzyki oparty na NumPy |
+| [`tools/lib/`](tools/lib/) | Lokalna kopia biblioteki GSAP, którą narzędzia kopiują do projektów |
 
-**Download a reference:**
+### Pobieranie materiałów
+
+W aktywnym środowisku Pythona uruchom wybrane polecenie z katalogu głównego projektu.
+Skrypt poprosi o adres wpisu lub rolki. Możesz też podać adres w cudzysłowie po nazwie skryptu.
 
 ```sh
-python tools/download/download_video.py <instagram url>               # -> temp/<title> [<id>].mp4
-python tools/download/download_audio.py <instagram url> --format m4a  # mp3 (default), m4a or wav
-python tools/download/download_linkedin.py <linkedin post url>        # video + post text; image posts save the images
+python tools/download/download_video.py               # Instagram, film MP4
+python tools/download/download_audio.py --format m4a  # Instagram, dźwięk w M4A, MP3 (domyślnie) lub WAV
+python tools/download/download_linkedin.py            # LinkedIn, tekst wpisu oraz film lub zdjęcia
 ```
 
 > [!NOTE]
-> Instagram needs a logged-in `cookies.txt` exported from your browser. Put it in `tools/download/` (gitignored) or
-> pass `--cookies <path>`.
+> Instagram może wymagać zalogowania. W takim przypadku wyeksportuj z przeglądarki plik `cookies.txt`
+> dla aktywnej sesji i zapisz go w `tools/download/` lub podaj ścieżkę przez `--cookies`.
+> Plik zawiera dane sesji. Zachowaj go dla siebie. Git ignoruje go w domyślnej lokalizacji.
 
-**Studio rules and docs:**
+### Zasady i dokumentacja
 
-| file | contents |
+| Plik | Zawartość |
 |---|---|
-| [`CLAUDE.md`](CLAUDE.md) | rules Claude Code follows on every film: render contract, look, sound, one review board before the render |
-| [`AGENTS.md`](AGENTS.md) | the same rules for Codex and other agents, and where their skills are after `npm run setup:codex` |
-| [`reels/CLAUDE.md`](reels/CLAUDE.md) | reel rules: the 130 px side margin, the HyperFrames recipe (3D world, render traps, 60 fps HEVC), explainers, style copies |
-| [`reels/PROMPT_style_copy.md`](reels/PROMPT_style_copy.md) | prompts to paste for copying a reel's style, stage by stage |
+| [`CLAUDE.md`](CLAUDE.md) | Zasady renderowania, oprawy graficznej, dźwięku i akceptacji planszy |
+| [`AGENTS.md`](AGENTS.md) | Instrukcje dla Codexa i pozostałych agentów oraz lokalizacja ich umiejętności |
+| [`reels/CLAUDE.md`](reels/CLAUDE.md) | Marginesy boczne, sceny 3D, typowe problemy z renderowaniem, eksport HEVC przy 60 kl./s i zasady tworzenia rolek |
+| [`reels/PROMPT_style_copy.md`](reels/PROMPT_style_copy.md) | Gotowe polecenia do odtwarzania stylu przykładowej rolki krok po kroku |
 
-## Manual setup
+## Instalacja ręczna
 
-The [Quick start](#quick-start) prompt does all of this for you. By hand you need **git, Node 20+, ffmpeg and ffprobe
-on `PATH`, and Python 3.12**.
+Potrzebujesz Gita, Node.js w wersji 20 lub nowszej z npm i npx, Pythona 3.12 oraz programów
+`ffmpeg` i `ffprobe` dostępnych w zmiennej `PATH`.
 
-**1. Clone and install the agent skills**
+### 1. Pobierz projekt i zainstaluj umiejętności
+
+Jeśli repozytorium jest już na dysku, otwórz terminal w jego katalogu głównym i pomiń poniższe dwa polecenia.
 
 ```sh
 git clone https://github.com/MatSzyman/szyman-reel-studio.git
 cd szyman-reel-studio
-npm run setup          # Claude Code
-npm run setup:codex    # Codex
 ```
 
-**2. Python environment**
+Wybierz polecenie dla swojego agenta.
+
+| Agent | Polecenie |
+|---|---|
+| Claude Code | `npm run setup` |
+| Codex | `npm run setup:codex` |
+
+### 2. Przygotuj środowisko Pythona
+
+**Windows (PowerShell)**
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS i Linux (Bash lub Zsh)**
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pip install -r requirements-voice.txt   # optional: voice tools, several GB with torch
+python3.12 -m venv .venv
+source .venv/bin/activate
 ```
 
-**3. HyperFrames** (runs through `npx`, pinned to 0.10.46)
+Po aktywacji środowiska zainstaluj podstawowe pakiety. To polecenie jest takie samo na wszystkich systemach.
 
 ```sh
-npx --yes hyperframes@0.10.46 browser ensure   # fetches its Chrome
-npx --yes hyperframes@0.10.46 doctor           # checks the rest
+python -m pip install -r requirements.txt
 ```
 
-> [!TIP]
-> A GPU helps: HyperFrames renders with `--browser-gpu`.
+Jeśli chcesz korzystać z transkrypcji, synchronizacji słów lub rozpoznawania rozmówców, doinstaluj
+pakiety do obróbki głosu. Razem z PyTorch zajmują kilka GB.
 
-## Not in the repo
+```sh
+python -m pip install -r requirements-voice.txt
+```
 
-Media is never committed:
+### 3. Przygotuj HyperFrames
 
-- voice recordings and generated audio (`*.wav`)
-- renders (`out/`, except contact sheets)
-- reference reels and frames of other creators (`src/`, `analiza/*.png`)
-- your own photos (`my_photos/`)
-- the libraries copied into each film (`hf/assets/lib/`, restored from `tools/lib/`)
+Pierwsze polecenie przygotowuje przeglądarkę Chrome, a drugie sprawdza konfigurację środowiska.
 
-Your films go to `reels/<slug>/`.
+```sh
+npx --yes hyperframes@0.10.46 browser ensure
+npx --yes hyperframes@0.10.46 doctor
+```
 
-## Licence
+Uruchom ponownie agenta w katalogu głównym projektu. Możesz teraz [zacząć pracę nad rolką](#jak-powstaje-rolka).
 
-Code and docs: [MIT](LICENSE). Fonts and libraries keep their own licences, listed in [`LICENSE`](LICENSE).
+## Co zostaje na Twoim dysku
+
+Każdy projekt trafia do osobnego katalogu `reels/<slug>/`. Poniższe pliki i katalogi są wykluczone z kontroli wersji
+przez reguły w [`.gitignore`](.gitignore).
+
+- nagrania i wygenerowany dźwięk (`*.wav`, `*.mp3`, `*.m4a`),
+- gotowe filmy w `out/` (planszę `out/sheet.png` możesz dodać do repozytorium),
+- materiały innych twórców w `src/` i kadry z analizy w `analiza/`,
+- Twoje zdjęcia w `my_photos/` i ich kopie w `hf/assets/photos/`,
+- lokalne kopie bibliotek w `hf/assets/lib/` (plik GSAP znajdziesz w `tools/lib/`).
+
+## Licencja
+
+Kod i dokumentacja są dostępne na [licencji MIT](LICENSE). Fonty i biblioteki mają własne licencje
+wymienione w pliku [`LICENSE`](LICENSE).
 
 ---
 
 <p align="center">
-  <sub>Made with <a href="https://claude.com/claude-code">Claude Code</a> and <a href="https://hyperframes.heygen.com">HyperFrames</a>.</sub>
+  <sub>Projekt powstał z użyciem <a href="https://claude.com/claude-code">Claude Code</a> i <a href="https://hyperframes.heygen.com">HyperFrames</a>.</sub>
 </p>
