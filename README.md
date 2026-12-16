@@ -5,7 +5,7 @@
 <h1 align="center">Szyman Reels Studio</h1>
 
 <p align="center">
-  <b>Twórz pionowe rolki 9:16 w Codexie lub Claude Code.</b><br>
+  <b>Twórz pionowe rolki 9:16 w Claude Code lub Codexie.</b><br>
   Sceny powstają w HTML i Three.js, animacje w GSAP, a HyperFrames renderuje film klatka po klatce.
 </p>
 
@@ -14,13 +14,11 @@
   <a href="https://hyperframes.heygen.com"><img src="https://img.shields.io/badge/HyperFrames-0.10.46-F56040?style=flat-square" alt="HyperFrames 0.10.46"></a>
   <img src="https://img.shields.io/badge/node-20%2B-FCAF45?style=flat-square" alt="Node.js 20 lub nowszy">
   <img src="https://img.shields.io/badge/python-3.12-C13584?style=flat-square" alt="Python 3.12">
-  <a href="https://github.com/openai/codex"><img src="https://img.shields.io/badge/Codex-gotowe-10826A?style=flat-square" alt="Gotowe do pracy z Codexem"></a>
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-gotowe-5851DB?style=flat-square" alt="Gotowe do pracy z Claude Code"></a>
 </p>
 
 <p align="center">
   <a href="#szybki-start">Szybki start</a> ·
-  <a href="#jak-powstaje-rolka">Jak powstaje rolka</a> ·
   <a href="#umiejętności-agenta">Umiejętności agenta</a> ·
   <a href="#narzędzia">Narzędzia</a> ·
   <a href="#instalacja-ręczna">Instalacja ręczna</a> ·
@@ -45,78 +43,30 @@ bez odtwarzania go od początku.
 
 ## Szybki start
 
-**Masz już repozytorium na dysku?** Otwórz katalog `szyman-reel-studio/` w [Codexie](https://github.com/openai/codex)
-lub uruchom w nim polecenie `codex`. Pięć umiejętności `szyman-*` jest od razu dostępnych.
-Możesz opisać zadanie po polsku lub wpisać nazwę umiejętności, np. `$szyman-reel-script`.
-
-```text
-$szyman-reel-script Zaproponuj pomysł i plan 30-sekundowej rolki o tym, jak działa ekran dotykowy.
-```
-
-**Przygotowujesz studio do pierwszego renderowania?** Wykonaj [instalację ręczną](#instalacja-ręczna)
-lub otwórz Codexa albo [Claude Code](https://claude.com/claude-code) w katalogu, w którym chcesz
-umieścić repozytorium, i wklej poniższe polecenie.
+Otwórz [Claude Code](https://claude.com/claude-code) lub [Codex](https://github.com/openai/codex) w katalogu,
+w którym chcesz umieścić repozytorium. Wklej poniższe polecenie. Jeśli masz już lokalną kopię projektu,
+przejdź do [instalacji ręcznej](#instalacja-ręczna) i pomiń klonowanie.
 
 ```text
 Przygotuj Szyman Reels Studio do pierwszego uruchomienia.
 
-1. Sprawdź, czy mam Git, Node.js 20 lub nowszy, Pythona 3.12 oraz ffmpeg i ffprobe w PATH.
+1. Sprawdź, czy na komputerze zainstalowany jest Git, Node.js 20 lub nowszy, Pythona 3.12 oraz ffmpeg i ffprobe w PATH.
    Jeśli czegoś brakuje, podaj polecenie instalacji dla mojego systemu i poczekaj.
 2. Wykonaj git clone https://github.com/MatSzyman/szyman-reel-studio.git i przejdź do szyman-reel-studio/.
    Przeczytaj AGENTS.md, CLAUDE.md, reels/CLAUDE.md oraz README.md.
-3. W Codexie sprawdź pięć umiejętności szyman-* w .agents/skills/. Jeśli brakuje zewnętrznych
-   umiejętności HyperFrames i GSAP, użyj npm run setup:codex. W Claude Code użyj npm run setup.
+3. Zainstaluj umiejętności agenta. W Claude Code użyj npm run setup, a w Codexie npm run setup:codex.
 4. Utwórz środowisko .venv w katalogu projektu i zainstaluj w nim pakiety z requirements.txt.
    Zanim zainstalujesz requirements-voice.txt, zapytaj mnie o zgodę. Pakiety do obróbki głosu
-   (m.in. torch i faster-whisper) zajmują kilka GB.
+   (m.in. torch i faster-whisper) zajmują kilka GB, ale zarekomenduj jako warte instalacji.
 5. Uruchom kolejno npx --yes hyperframes@0.10.46 browser ensure i npx --yes hyperframes@0.10.46 doctor.
 6. Podsumuj, co udało się zainstalować, co się nie powiodło i które opcjonalne testy pominięto.
    Nie rozpoczynaj pracy nad filmem ani nie twórz commitów.
-7. Przypomnij mi o ponownym uruchomieniu agenta w katalogu szyman-reel-studio/.
 ```
-
-> [!IMPORTANT]
-> Po instalacji uruchom agenta ponownie w katalogu `szyman-reel-studio/`, aby wczytał zasady i umiejętności studia.
-
-## Jak powstaje rolka
-
-```mermaid
-flowchart LR
-    A["Pomysł lub<br>przykładowa rolka"] --> B["Scenariusz<br>i nagranie głosu"]
-    B --> C["Projekt HyperFrames<br>reels/slug/hf/"]
-    C --> D["Plansza z kluczowymi<br>kadrami"]
-    D -->|Akceptacja| E["Gotowy film<br>MP4"]
-    D -.->|Poprawki| C
-```
-
-Uruchom agenta w katalogu głównym projektu. Na początek możesz wkleić takie polecenie.
-
-```text
-Przygotuj 30-sekundową rolkę po polsku o tym, dlaczego na nagraniach słyszymy własny głos inaczej.
-Zaproponuj pierwsze zdanie, plan scen i źródła. Zanim napiszesz tekst dla lektora, poczekaj na moją akceptację.
-```
-
-Każda rolka ma własny katalog `reels/<slug>/`. Zamiast `<slug>` wpisz krótką nazwę, np. `wlasny-glos`.
-Agent zaczyna pracę nad animacją od `/hyperframes` i tworzy projekt w podkatalogu `hf/`.
-Po przygotowaniu wszystkich scen pokazuje jedną planszę z kadrami ze scen i przejść.
-Po Twojej akceptacji renderuje film raz, zapisuje go w `out/` i podaje ścieżkę oraz czas trwania.
-
-Jeśli chcesz samodzielnie wyrenderować gotowy projekt, uruchom poniższe polecenie w katalogu `hf/` danej rolki.
-Możesz zmienić nazwę pliku `rolka.mp4`.
-
-```sh
-npx hyperframes render --browser-gpu --quality delivery --crf 16 -w 4 -o ../out/rolka.mp4
-```
-
-> [!TIP]
-> Przy 60 kl./s najpierw wyrenderuj plik wzorcowy z minimalną utratą jakości, a następnie zakoduj go w 10-bitowym HEVC.
-> Polecenia znajdziesz w sekcji [HyperFrames](reels/CLAUDE.md#hyperframes).
 
 ## Umiejętności agenta
 
 Umiejętności to zestawy instrukcji, które agent dobiera do zadania. Swoje zadanie możesz opisać po polsku.
-Źródła umiejętności studia znajdziesz w [`.agents/skills/`](.agents/skills/). Codex czyta je bezpośrednio.
-Zasady ich doboru i łączenia opisuje [AGENTS.md](AGENTS.md).
+Własne umiejętności studia znajdziesz w [`.agents/skills/`](.agents/skills/).
 
 | Umiejętność | Co robi |
 |---|---|
@@ -132,10 +82,9 @@ Zasady ich doboru i łączenia opisuje [AGENTS.md](AGENTS.md).
 Skrypt [`tools/install-skills.mjs`](tools/install-skills.mjs) pobiera najnowsze wersje umiejętności zewnętrznych
 i zapisuje informacje o nich w `skills-lock.json`. Każdy zestaw zachowuje licencję swojego repozytorium.
 
-- `npm run setup:codex` pobiera zewnętrzne umiejętności dla Codexa do `.agents/skills/`. Git je ignoruje.
-  Pięć katalogów `szyman-*` jest częścią repozytorium i nie wymaga tego kroku.
-- `npm run setup` instaluje zewnętrzne umiejętności dla Claude Code i kopiuje `szyman-*` do `.claude/skills/`.
-  Po edycji źródeł w `.agents/skills/` ponów tę komendę, jeśli korzystasz też z Claude Code.
+- `npm run setup` instaluje zewnętrzne umiejętności dla Claude Code i kopiuje katalogi `szyman-*`
+  z `.agents/skills/` do `.claude/skills/`.
+- `npm run setup:codex` instaluje zewnętrzne umiejętności dla Codexa. Codex czyta `szyman-*` bezpośrednio z `.agents/skills/`.
 
 | Źródło | Umiejętności |
 |---|---|
@@ -197,13 +146,12 @@ git clone https://github.com/MatSzyman/szyman-reel-studio.git
 cd szyman-reel-studio
 ```
 
-W Codexie możesz już korzystać z pięciu umiejętności studia. Do tworzenia animacji potrzebujesz też
-zewnętrznych umiejętności HyperFrames i GSAP. Jeśli masz je już dostępne w Codexie, pomiń ich instalację.
+Wybierz polecenie dla swojego agenta.
 
-| Agent | Polecenie | Co instaluje |
-|---|---|---|
-| Codex | `npm run setup:codex` | Zewnętrzne umiejętności |
-| Claude Code | `npm run setup` | Zewnętrzne umiejętności i lokalne kopie umiejętności studia |
+| Agent | Polecenie |
+|---|---|
+| Claude Code | `npm run setup` |
+| Codex | `npm run setup:codex` |
 
 ### 2. Przygotuj środowisko Pythona
 
@@ -243,7 +191,7 @@ npx --yes hyperframes@0.10.46 browser ensure
 npx --yes hyperframes@0.10.46 doctor
 ```
 
-Uruchom ponownie agenta w katalogu głównym projektu. Możesz teraz [zacząć pracę nad rolką](#jak-powstaje-rolka).
+Uruchom ponownie agenta w katalogu głównym projektu.
 
 ## Co zostaje na Twoim dysku
 
