@@ -8,7 +8,7 @@ description: >-
   Use it whenever the user pastes a reel link and says "skopiuj styl", "zrób taką samą rolkę", "w tym stylu",
   "zrób mi rolkę jak ta", "odtwórz ten efekt", "chcę taki sam montaż z moimi zdjęciami", "photo dump jak tu",
   "style copy", or wants a trend or format reproduced with their photos, clips, words or brand, or an existing style
-  copy fixed or re-timed. Not for copying a reel's script or voice-over (szyman-reel-script), for captions on a
+  copy fixed or re-timed. Not for copying a reel's script or voice-over, for captions on a
   finished video (szyman-karaoke-captions) or for narrated explainers built from scratch (hyperframes).
 ---
 

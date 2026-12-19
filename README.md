@@ -70,7 +70,6 @@ Własne umiejętności studia znajdziesz w [`.agents/skills/`](.agents/skills/).
 
 | Umiejętność | Co robi |
 |---|---|
-| [`szyman-reel-script`](.agents/skills/szyman-reel-script/SKILL.md) | Proponuje pomysł i plan rolki edukacyjnej, a następnie pisze polski tekst dla lektora, podaje źródła i przygotowuje wersję do syntezy mowy. |
 | [`szyman-style-copy`](.agents/skills/szyman-style-copy/SKILL.md) | Analizuje montaż przykładowej rolki z Instagrama lub z pliku za pomocą `npx hyperframes measure`. Tworzy film w tym stylu z Twoich zdjęć, ujęć i tekstów. |
 | [`szyman-karaoke-captions`](.agents/skills/szyman-karaoke-captions/SKILL.md) | Wtapia w obraz napisy, które podświetlają kolejne słowa w rytm wypowiedzi. |
 | [`szyman-speaker-split`](.agents/skills/szyman-speaker-split/SKILL.md) | Rozpoznaje, kiedy mówi każda z osób. Pozwala wyciszyć wybranego rozmówcę lub zostawić tylko jego głos. |

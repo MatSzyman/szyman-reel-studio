@@ -13,7 +13,8 @@ if (!AGENTS.includes(agent)) {
 }
 
 const SOURCES = [
-  ["heygen-com/hyperframes", "*"],     // HyperFrames: compositions, CLI, workflows
+  // The motion and overlay skills in .agents/skills are marked internal upstream.
+  ["heygen-com/hyperframes", "*", "--include-internal"],
   ["greensock/gsap-skills", "*"],      // GSAP: core, timeline, plugins, performance...
   ["higgsfield-ai/skills", "*"],       // Higgsfield: image/video generation
   ["anthropics/skills", "skill-creator"],
@@ -21,9 +22,9 @@ const SOURCES = [
   ["juliusbrussee/caveman", "caveman"],
 ];
 
-for (const [repo, skill] of SOURCES) {
+for (const [repo, skill, flags = ""] of SOURCES) {
   console.log(`\n> ${repo} (${skill}) -> ${agent}`);
-  execSync(`npx -y skills add ${repo} --skill "${skill}" --agent ${agent} -y`, { stdio: "inherit" });
+  execSync(`npx -y skills add ${repo} --skill "${skill}" ${flags} --agent ${agent} -y`, { stdio: "inherit" });
 }
 
 // Codex reads the tracked originals directly. Claude Code gets local copies on setup.

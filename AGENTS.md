@@ -38,8 +38,8 @@ Cały film ma jedną wspólną planszę i jeden eksport.
 
 | Polecenie lub cel | Kolejność i granice zadania |
 |---|---|
-| „Napisz scenariusz rolki” | `szyman-reel-script` → koncepcja i plan → akceptacja → tekst lektora, źródła i wersja do syntezy mowy. |
-| „Zrób rolkę edukacyjną od zera” | `hyperframes` → `szyman-reel-script`, jeśli brakuje tekstu → nagranie i czasy słów → rekomendacje, test monotonii i akceptacja planu → animacja → plansza. |
+| „Napisz lub popraw scenariusz rolki” | Pracuj bez skilli do pisania i przeredagowywania tekstu. Przy poprawkach zachowaj styl autora i zmieniaj tylko to, o co prosi. |
+| „Zrób rolkę edukacyjną od zera” | `hyperframes` → ustalenie tekstu, jeśli go brakuje → nagranie i czasy słów → rekomendacje, test monotonii i akceptacja planu → animacja → plansza. |
 | „Zmontuj moje zdjęcia jak w tej rolce” | `hyperframes` → `szyman-style-copy` → `hyperframes-cli` do pomiarów → własne materiały i ustalenie dźwięku → animacja → porównanie cięć przez `diff` → plansza. Oryginał służy wyłącznie do analizy. |
 | „Zrób z mojego MP4 edytowalny projekt” | `hyperframes` → `reverse-any-video` → rekonstrukcja. Jeśli punktem wyjścia jest kod projektu, wybierz zamiast tego `remotion-to-hyperframes`. |
 | „Dodaj napisy jak na TikToku” | `hyperframes` → `szyman-karaoke-captions` → czasy słów → projekt z `tools/captions/` → plansza. Przy zwykłej warstwie napisów w komponowanej scenie wybierz `captions-overlay`. |
@@ -51,6 +51,11 @@ Cały film ma jedną wspólną planszę i jeden eksport.
 
 ### Wspólne etapy filmu
 
+- **HyperFrames Studio.** Na początku tworzenia lub poprawiania rolki w HyperFrames powiedz użytkownikowi,
+  że w przeglądarce może oglądać postępy, przewijać oś czasu i zaznaczać elementy w zakładce Design.
+  Gdy tylko projekt można otworzyć, użyj działającego podglądu tej rolki lub uruchom go poleceniem
+  `npx hyperframes preview hf` z katalogu `reels/<slug>/`. Sprawdź adres i od razu podaj klikalny link
+  do projektu z aktualnym portem, jeszcze przed pokazaniem planszy.
 - **Plan ruchu.** Przy przejściach między scenami zacznij od `motion-doctrine`. Dobierz `cut-the-curve`
   do przebiegu ruchu, a `seam-craft` do łączenia warstw. Przed użyciem CLI załaduj `hyperframes-cli`.
 - **Animacja.** Przed pierwszą linią kodu animacji załaduj kolejno `gsap-core` → `gsap-timeline`,
@@ -65,13 +70,12 @@ Cały film ma jedną wspólną planszę i jeden eksport.
   Pomiń dodatkowe pętle ocen. Weryfikację przez `verify.py` lub Whisper uruchamiaj tylko na prośbę.
   Odróżniaj ją od transkrypcji wejścia potrzebnej do napisów lub podziału rozmowy.
 
-## Mapa 41 skilli
+## Mapa 40 skilli
 
-### Studio (5)
+### Studio (4)
 
 | Skill | Kiedy go wybrać |
 |---|---|
-| `szyman-reel-script` | Polski scenariusz, plan rolki edukacyjnej lub tekst lektora. |
 | `szyman-style-copy` | Przeniesienie stylu konkretnej rolki z linku lub pliku na własne treści. |
 | `szyman-karaoke-captions` | Napisy wtopione w film, podświetlanie słów, odtworzenie samych napisów z przykładu. |
 | `szyman-speaker-split` | Oznaczenie rozmówców, izolacja głosu lub wyciszenie jednej osoby. |
@@ -138,7 +142,7 @@ Kompozycję i końcowy render filmu wykonuj w HyperFrames.
 
 ## Dostępność i aktualizacja
 
-- Źródła pięciu skilli studia są w `.agents/skills/szyman-*/`. Czytaj i edytuj je bezpośrednio.
+- Źródła czterech skilli studia są w `.agents/skills/szyman-*/`. Czytaj i edytuj je bezpośrednio.
   Codex korzysta z nich po sklonowaniu repozytorium. Nie kopiuj skilli z `.claude/` do `.agents/`.
 - Dla skilli zewnętrznych sprawdź `.agents/skills/<nazwa>/SKILL.md`, następnie dostępne instalacje
   Codexa i `.claude/skills/<nazwa>/SKILL.md` w projekcie. Sam wpis w `skills-lock.json` nie potwierdza instalacji.

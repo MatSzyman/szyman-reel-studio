@@ -3,6 +3,16 @@
 The studio's `szyman-*` skills live in `.agents/skills/`. Edit those originals. Claude Code uses local
 copies in `.claude/skills/` after `npm run setup`. If a copy is missing or outdated, read the original.
 
+Write and edit reel scripts directly, without writing or rewriting skills. When revising a draft, preserve
+the author's voice and limit changes to what they asked for.
+
+## HyperFrames Studio preview
+When you start building or revising a reel in HyperFrames, tell the user they can follow progress in the
+HyperFrames Studio browser editor, scrub the timeline and select elements in the Design tab.
+As soon as the project can open, reuse its running preview or run `npx hyperframes preview hf` from
+`reels/<slug>/`. Verify the URL and immediately share a clickable project link with the actual port,
+before showing the board.
+
 ## Render contract
 - **Build and render every new or reworked film in HyperFrames.** Start with the `/hyperframes` skill and put the
   project in the film's own folder (`reels/<slug>/hf/`); render with `npx hyperframes render`. HyperFrames is the only
