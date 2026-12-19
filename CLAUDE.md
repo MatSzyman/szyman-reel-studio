@@ -13,6 +13,10 @@ As soon as the project can open, reuse its running preview or run `npx hyperfram
 `reels/<slug>/`. Verify the URL and immediately share a clickable project link with the actual port,
 before showing the board.
 
+For new projects, copy `tools/lib/preview-storage.js` into `hf/assets/lib/` and load it with
+`<script src="assets/lib/preview-storage.js"></script>` before GSAP in the root HTML.
+It keeps storage in memory if the isolated Studio frame blocks access. Keep the iframe sandbox intact.
+
 ## Render contract
 - **Build and render every new or reworked film in HyperFrames.** Start with the `/hyperframes` skill and put the
   project in the film's own folder (`reels/<slug>/hf/`); render with `npx hyperframes render`. HyperFrames is the only

@@ -9,10 +9,12 @@
      mode "fill" (default): words stay accent once spoken; "active": only the word being spoken is accent (classic TikTok).
      A chunk pops in (scale + lift, 160 ms, back.out 1.6), each word lights up at its t0 with a small pop (7 %, 220 ms),
      and the chunk leaves (120 ms) only when a pause follows it; otherwise the next chunk replaces it. -->
+<script src="assets/lib/preview-storage.js"></script>
 <script src="assets/lib/gsap.min.js"></script>
 <style>
 @font-face { font-family: "Caption"; src: url("assets/fonts/Montserrat-VF.ttf") format("truetype"); font-weight: 100 900; }
 @font-face { font-family: "Inter Tight"; src: url("assets/fonts/InterTight-VF.ttf") format("truetype"); font-weight: 100 900; }
+@font-face { font-family: "Caption Emoji"; src: local("Noto Color Emoji"), local("Segoe UI Emoji"), local("Apple Color Emoji"); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
@@ -25,7 +27,7 @@ html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; backgro
         text-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.6), 0 0 22px rgba(0, 0, 0, 0.45); }
 .w { display: inline-block; transform-origin: 50% 85%; margin: 0 0.24em; color: #fff; }
 .emoji { height: 96px; margin-top: 10px; font-size: 84px; line-height: 96px; opacity: 0;
-         font-family: "Noto Color Emoji", sans-serif; transform-origin: 50% 70%; }
+         font-family: "Caption Emoji", sans-serif; color: #fff; transform-origin: 50% 70%; }
 </style>
 </head>
 <body>

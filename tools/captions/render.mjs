@@ -68,7 +68,9 @@ fs.mkdirSync(path.join(PROJ, 'assets', 'lib'), { recursive: true });
 const vid = 'source' + path.extname(VIDEO).toLowerCase();
 try { fs.linkSync(VIDEO, path.join(PROJ, 'assets', vid)); } catch { fs.copyFileSync(VIDEO, path.join(PROJ, 'assets', vid)); }
 for (const f of ['Montserrat-VF.ttf', 'InterTight-VF.ttf']) fs.copyFileSync(path.join(HERE, 'fonts', f), path.join(PROJ, 'assets', 'fonts', f));
-fs.copyFileSync(path.join(ROOT, 'tools', 'lib', 'gsap.min.js'), path.join(PROJ, 'assets', 'lib', 'gsap.min.js'));
+for (const f of ['preview-storage.js', 'gsap.min.js']) {
+  fs.copyFileSync(path.join(ROOT, 'tools', 'lib', f), path.join(PROJ, 'assets', 'lib', f));
+}
 const fill = {
   FPS: +(fn / fd).toFixed(3), DUR, VIDEO: vid, CHUNKS: markup, DATA: JSON.stringify(timing).replace(/</g, '\\u003c'),
   FONT: style.font || 'Caption', SIZE: style.size || 80, WIDTH: style.width || 980,

@@ -104,7 +104,25 @@ i zapisuje informacje o nich w `skills-lock.json`. Każdy zestaw zachowuje licen
 | [`tools/download/`](tools/download/) | Pobieranie materiałów z Instagrama i LinkedIna do katalogu `temp/` za pomocą yt-dlp |
 | [`tools/sheet.py`](tools/sheet.py) | Łączenie klatek z `npx hyperframes snapshot` w jedną planszę do oceny filmu |
 | [`tools/synth.py`](tools/synth.py) | Syntezator do tworzenia muzyki oparty na NumPy |
-| [`tools/lib/`](tools/lib/) | Lokalna kopia biblioteki GSAP, którą narzędzia kopiują do projektów |
+| [`tools/lib/`](tools/lib/) | Lokalna kopia GSAP i pamięć tymczasowa dla izolowanego podglądu Studio |
+| [`tools/check-preview.cjs`](tools/check-preview.cjs) | Test konsoli, izolacji pamięci i ponownego otwarcia podglądu |
+
+### Podgląd HyperFrames Studio
+
+W projektach tworzonych przez generator napisów poprawka jest dołączana automatycznie.
+W pozostałych projektach skopiuj [`preview-storage.js`](tools/lib/preview-storage.js) do `hf/assets/lib/`
+i wstaw `<script src="assets/lib/preview-storage.js"></script>` przed GSAP w `hf/index.html`.
+Gdy przeglądarka blokuje dostęp do `localStorage` w izolowanej ramce, dane podglądu znikają po jej
+przeładowaniu. Pamięć samego edytora pozostaje bez zmian.
+
+Opcjonalny test wymaga Chrome i `puppeteer-core`. Przekaż adres uruchomionego projektu z aktualnym portem.
+
+```sh
+npm install --no-save --package-lock=false puppeteer-core
+node tools/check-preview.cjs "http://localhost:3002/#project/hf"
+```
+
+Jeśli Chrome jest w niestandardowej lokalizacji, ustaw zmienną `CHROME` na ścieżkę do pliku wykonywalnego.
 
 ### Pobieranie materiałów
 

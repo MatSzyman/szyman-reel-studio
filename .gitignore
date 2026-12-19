@@ -47,6 +47,9 @@ reels/*/analiza/*.jpg
 reels/*/analiza/**/*.png
 reels/*/analiza/**/*.jpg
 reels/*/hf/.hyperframes/
+reels/*/hf/.thumbnails/
+reels/*/hf/.transcode-cache/
+reels/*/hf/.waveform-cache/
 reels/*/hf/node_modules/
 reels/*/hf/renders/
 # HyperFrames: vendored libraries (copied from tools/lib/) and audio are restored locally; init boilerplate stays out
