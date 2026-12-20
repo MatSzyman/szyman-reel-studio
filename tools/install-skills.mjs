@@ -1,5 +1,5 @@
 // Install the external skills this studio uses, for Claude Code (default) or Codex.
-// Each source is pulled at its latest version; `npx skills add` records it in skills-lock.json.
+// Restore the exact paths, commits and hashes recorded in skills-lock.json.
 // Usage: node tools/install-skills.mjs [claude-code|codex]   (or: npm run setup / npm run setup:codex)
 import { execSync } from "node:child_process";
 import { cpSync, readdirSync } from "node:fs";
@@ -12,20 +12,14 @@ if (!AGENTS.includes(agent)) {
   process.exit(1);
 }
 
-const SOURCES = [
-  // The motion and overlay skills in .agents/skills are marked internal upstream.
-  ["heygen-com/hyperframes", "*", "--include-internal"],
-  ["greensock/gsap-skills", "*"],      // GSAP: core, timeline, plugins, performance...
-  ["higgsfield-ai/skills", "*"],       // Higgsfield: image/video generation
-  ["anthropics/skills", "skill-creator"],
-  ["vercel-labs/skills", "find-skills"],
-  ["juliusbrussee/caveman", "caveman"],
-];
-
-for (const [repo, skill, flags = ""] of SOURCES) {
-  console.log(`\n> ${repo} (${skill}) -> ${agent}`);
-  execSync(`npx -y skills add ${repo} --skill "${skill}" ${flags} --agent ${agent} -y`, { stdio: "inherit" });
+const [major, minor] = process.versions.node.split(".").map(Number);
+if (major < 22 || (major === 22 && minor < 20)) {
+  console.error("skills@1.11.0 requires Node.js 22.20.0 or newer.");
+  process.exit(1);
 }
+
+// Wildcard discovery misses the six HyperFrames skills under .agents/skills/.
+execSync(`npx -y skills@1.11.0 install --agent ${agent} --frozen-lockfile`, { stdio: "inherit" });
 
 // Codex reads the tracked originals directly. Claude Code gets local copies on setup.
 if (agent === "claude-code") {
