@@ -108,6 +108,22 @@ Każdy zestaw zachowuje licencję swojego repozytorium.
 | [`tools/lib/`](tools/lib/) | Lokalna kopia GSAP i pamięć tymczasowa dla izolowanego podglądu Studio |
 | [`tools/check-preview.cjs`](tools/check-preview.cjs) | Test konsoli, izolacji pamięci i ponownego otwarcia podglądu |
 
+### Synchronizacja słów z nagraniem
+
+W pliku `lines.json` dla [`align_words.py`](tools/audio/align_words.py) wpisz wymowę liczb i skrótów
+w mapie `spoken`. Jedna liczba może odpowiadać kilku wypowiedzianym słowom.
+
+```json
+{
+  "lines": [{"text": "Mam 240 klatek."}],
+  "spoken": {"240": "dwieście czterdzieści"}
+}
+```
+
+Wynik zachowa zapis `240` i jeden przedział czasu. Skrypt zachowuje też pisownię słów takich jak
+`Łódź`, `café` czy `Müller`. Przed wczytaniem nagrania zgłasza wszystkie elementy bez wymowy.
+Usuń z tekstu niewypowiadane, osobno stojące znaki, np. pauzy i emoji.
+
 ### Podgląd HyperFrames Studio
 
 W projektach tworzonych przez generator napisów poprawka jest dołączana automatycznie.
