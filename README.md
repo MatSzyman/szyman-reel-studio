@@ -12,7 +12,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-E1306C?style=flat-square" alt="Licencja MIT"></a>
   <a href="https://hyperframes.heygen.com"><img src="https://img.shields.io/badge/HyperFrames-0.10.46-F56040?style=flat-square" alt="HyperFrames 0.10.46"></a>
-  <img src="https://img.shields.io/badge/node-20%2B-FCAF45?style=flat-square" alt="Node.js 20 lub nowszy">
+  <img src="https://img.shields.io/badge/node-22.20.0%2B-FCAF45?style=flat-square" alt="Node.js 22.20.0 lub nowszy">
   <img src="https://img.shields.io/badge/python-3.12-C13584?style=flat-square" alt="Python 3.12">
   <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/Claude_Code-gotowe-5851DB?style=flat-square" alt="Gotowe do pracy z Claude Code"></a>
 </p>
@@ -50,7 +50,7 @@ przejdź do [instalacji ręcznej](#instalacja-ręczna) i pomiń klonowanie.
 ```text
 Przygotuj Szyman Reels Studio do pierwszego uruchomienia.
 
-1. Sprawdź, czy na komputerze zainstalowany jest Git, Node.js 20 lub nowszy, Pythona 3.12 oraz ffmpeg i ffprobe w PATH.
+1. Sprawdź, czy w PATH są Git, Node.js 22.20.0 lub nowszy, Python 3.12 oraz ffmpeg i ffprobe.
    Jeśli czegoś brakuje, podaj polecenie instalacji dla mojego systemu i poczekaj.
 2. Wykonaj git clone https://github.com/MatSzyman/szyman-reel-studio.git i przejdź do szyman-reel-studio/.
    Przeczytaj AGENTS.md, CLAUDE.md, reels/CLAUDE.md oraz README.md.
@@ -78,8 +78,9 @@ Własne umiejętności studia znajdziesz w [`.agents/skills/`](.agents/skills/).
 <details>
 <summary><b>Umiejętności zewnętrzne i ich źródła</b></summary>
 
-Skrypt [`tools/install-skills.mjs`](tools/install-skills.mjs) pobiera najnowsze wersje umiejętności zewnętrznych
-i zapisuje informacje o nich w `skills-lock.json`. Każdy zestaw zachowuje licencję swojego repozytorium.
+Skrypt [`tools/install-skills.mjs`](tools/install-skills.mjs) używa `skills@1.11.0` i odtwarza wersje
+zapisane w [`skills-lock.json`](skills-lock.json). Sprawdza sumy kontrolne i pozostawia plik bez zmian.
+Każdy zestaw zachowuje licencję swojego repozytorium.
 
 - `npm run setup` instaluje zewnętrzne umiejętności dla Claude Code i kopiuje katalogi `szyman-*`
   z `.agents/skills/` do `.claude/skills/`.
@@ -151,7 +152,7 @@ python tools/download/download_linkedin.py            # LinkedIn, tekst wpisu or
 
 ## Instalacja ręczna
 
-Potrzebujesz Gita, Node.js w wersji 20 lub nowszej z npm i npx, Pythona 3.12 oraz programów
+Potrzebujesz Gita, Node.js w wersji 22.20.0 lub nowszej z npm i npx, Pythona 3.12 oraz programów
 `ffmpeg` i `ffprobe` dostępnych w zmiennej `PATH`.
 
 ### 1. Pobierz projekt i zainstaluj umiejętności
@@ -169,6 +170,10 @@ Wybierz polecenie dla swojego agenta.
 |---|---|
 | Claude Code | `npm run setup` |
 | Codex | `npm run setup:codex` |
+
+Po instalacji agent ma dostęp do **40 umiejętności**. W repozytorium są 4 umiejętności studia,
+a instalator odtwarza 36 zewnętrznych, w tym 6 z katalogu `.agents/skills/` projektu HyperFrames.
+Jeśli po starszej instalacji brakuje tych sześciu umiejętności, uruchom ponownie polecenie z tabeli.
 
 ### 2. Przygotuj środowisko Pythona
 
