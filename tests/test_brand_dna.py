@@ -62,7 +62,7 @@ class BrandDnaTests(unittest.TestCase):
             self.assertTrue(Path(items[0]["audio"]).is_file())
             self.assertFalse(items[3]["has_audio"])
             self.assertNotIn("audio", items[3])
-            for item in (items[0], items[2], items[3]):
+            for item, duration_s in ((items[0], 2), (items[2], 3), (items[3], 4)):
                 self.assertEqual(item["possible_cuts_s"], [1.0])
-                self.assertEqual(len(item["sample_times_s"]), 16)
+                self.assertEqual(len(item["sample_times_s"]), duration_s * 4)
                 self.assertTrue(Path(item["sheet"]).is_file())
