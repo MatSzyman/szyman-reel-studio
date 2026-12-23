@@ -1,7 +1,11 @@
 # Motion studio rules
 
-The studio's `szyman-*` skills live in `.agents/skills/`. Edit those originals. Claude Code uses local
+The studio's `szyman-*` and `brand-dna` skills live in `.agents/skills/`. Edit those originals. Claude Code uses local
 copies in `.claude/skills/` after `npm run setup`. If a copy is missing or outdated, read the original.
+
+Use `brand-dna` to learn a personal brand from several reels, update it or reuse it on request.
+Both agents share the local profiles in `.agents/skills/brand-dna/profiles/`. Analysis alone ends with
+the profile. For a new reel using a profile, read it before planning and follow the render contract below.
 
 Write and edit reel scripts directly, without writing or rewriting skills. When revising a draft, preserve
 the author's voice and limit changes to what they asked for.

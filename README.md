@@ -19,6 +19,7 @@
 
 <p align="center">
   <a href="#szybki-start">Szybki start</a> ·
+  <a href="#dna-marki-osobistej">DNA marki osobistej</a> ·
   <a href="#umiejętności-agenta">Umiejętności agenta</a> ·
   <a href="#narzędzia">Narzędzia</a> ·
   <a href="#instalacja-ręczna">Instalacja ręczna</a> ·
@@ -63,6 +64,38 @@ Przygotuj Szyman Reels Studio do pierwszego uruchomienia.
    Nie rozpoczynaj pracy nad filmem ani nie twórz commitów.
 ```
 
+## DNA marki osobistej
+
+Wybierz trzy rolki, po których widzowie rozpoznają Twój styl. Najlepiej, jeśli każda dotyczy
+innego tematu z tej samej serii. Po [przygotowaniu studia](#szybki-start) wklej do rozmowy
+poniższe polecenie i zastąp pola w nawiasach własnymi linkami. Ostatni wiersz jest opcjonalny.
+
+```text
+brand dna
+
+Ustal DNA mojej marki osobistej. Przeanalizuj każdą rolkę, wybierz jeden
+wspólny format i zapisz go w brand-dna. Pokaż, po czym go poznajesz.
+[link do rolki 1]
+[link do rolki 2]
+[link do rolki 3]
+Moja strona [adres strony]
+```
+
+W Codexie możesz też zacząć od `$brand-dna`, a w Claude Code od `/brand-dna`.
+Możesz dołączyć oryginał logo lub krótki sygnał dźwiękowy. Jeśli platforma blokuje odczyt,
+prześlij brakujący film jako MP4. Nie wklejaj danych logowania.
+
+Agent sprawdzi otwarcia, sposób mówienia, montaż, napisy, logo i dźwięk. Porówna je ze stroną,
+jeśli ją podasz. Przy każdej regule zobaczysz, w ilu rolkach wystąpiła i w których sekundach.
+W `.agents/skills/brand-dna/profiles/<marka>/` powstaną dwa lokalne pliki.
+
+- **DNA.md** zawiera przepis na kolejny odcinek, warianty i listę kontrolną.
+- **analiza.md** zawiera obserwacje dla każdej rolki, porównanie i brakujące dane.
+
+W nowej rozmowie w tym samym projekcie napisz np. „Według mojego DNA zaproponuj otwarcie
+rolki o nagrywaniu ekranu”. Żeby poprawić profil, wystarczy „Zaktualizuj moje DNA. Od teraz
+rezygnuję z muzyki pod głosem”. Profile i materiały robocze w `temp/brand-dna/` są wyłączone z Git.
+
 ## Umiejętności agenta
 
 Umiejętności to zestawy instrukcji, które agent dobiera do zadania. Swoje zadanie możesz opisać po polsku.
@@ -70,6 +103,7 @@ Własne umiejętności studia znajdziesz w [`.agents/skills/`](.agents/skills/).
 
 | Umiejętność | Co robi |
 |---|---|
+| [`brand-dna`](.agents/skills/brand-dna/SKILL.md) | Porównuje rolki i opcjonalną stronę, zapisuje rozpoznawalne cechy marki oraz jeden format do kolejnych odcinków. |
 | [`szyman-style-copy`](.agents/skills/szyman-style-copy/SKILL.md) | Analizuje montaż przykładowej rolki z Instagrama lub z pliku za pomocą `npx hyperframes measure`. Tworzy film w tym stylu z Twoich zdjęć, ujęć i tekstów. |
 | [`szyman-karaoke-captions`](.agents/skills/szyman-karaoke-captions/SKILL.md) | Wtapia w obraz napisy, które podświetlają kolejne słowa w rytm wypowiedzi. |
 | [`szyman-speaker-split`](.agents/skills/szyman-speaker-split/SKILL.md) | Rozpoznaje, kiedy mówi każda z osób. Pozwala wyciszyć wybranego rozmówcę lub zostawić tylko jego głos. |
@@ -82,9 +116,9 @@ Skrypt [`tools/install-skills.mjs`](tools/install-skills.mjs) używa `skills@1.1
 zapisane w [`skills-lock.json`](skills-lock.json). Sprawdza sumy kontrolne i pozostawia plik bez zmian.
 Każdy zestaw zachowuje licencję swojego repozytorium.
 
-- `npm run setup` instaluje zewnętrzne umiejętności dla Claude Code i kopiuje katalogi `szyman-*`
+- `npm run setup` instaluje zewnętrzne umiejętności dla Claude Code i kopiuje `szyman-*` oraz `brand-dna` bez profili
   z `.agents/skills/` do `.claude/skills/`.
-- `npm run setup:codex` instaluje zewnętrzne umiejętności dla Codexa. Codex czyta `szyman-*` bezpośrednio z `.agents/skills/`.
+- `npm run setup:codex` instaluje zewnętrzne umiejętności dla Codexa. Codex czyta umiejętności studia bezpośrednio z `.agents/skills/`.
 
 | Źródło | Umiejętności |
 |---|---|
@@ -187,7 +221,7 @@ Wybierz polecenie dla swojego agenta.
 | Claude Code | `npm run setup` |
 | Codex | `npm run setup:codex` |
 
-Po instalacji agent ma dostęp do **40 umiejętności**. W repozytorium są 4 umiejętności studia,
+Po instalacji agent ma dostęp do **41 umiejętności**. W repozytorium jest 5 umiejętności studia,
 a instalator odtwarza 36 zewnętrznych, w tym 6 z katalogu `.agents/skills/` projektu HyperFrames.
 Jeśli po starszej instalacji brakuje tych sześciu umiejętności, uruchom ponownie polecenie z tabeli.
 

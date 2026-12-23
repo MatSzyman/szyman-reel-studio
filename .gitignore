@@ -13,6 +13,8 @@ node_modules/
 !/.agents/skills/
 /.agents/skills/*
 !/.agents/skills/szyman-*/
+!/.agents/skills/brand-dna/
+/.agents/skills/brand-dna/profiles/
 /.agents/skills/*-workspace/
 /.claude/skills/
 .claude/settings.local.json

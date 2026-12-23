@@ -27,8 +27,12 @@ if (agent === "claude-code") {
   const dst = ".claude/skills";
   for (const entry of readdirSync(src, { withFileTypes: true })) {
     const { name } = entry;
-    if (!entry.isDirectory() || !name.startsWith("szyman-") || name.endsWith("-workspace")) continue;
-    cpSync(join(src, name), join(dst, name), { recursive: true, force: true });
+    const studioSkill = name.startsWith("szyman-") || name === "brand-dna";
+    if (!entry.isDirectory() || !studioSkill || name.endsWith("-workspace")) continue;
+    cpSync(join(src, name), join(dst, name), {
+      recursive: true, force: true,
+      filter: path => path !== join(src, "brand-dna", "profiles"),
+    });
     console.log(`copied ${src}/${name} -> ${dst}/${name}`);
   }
 }

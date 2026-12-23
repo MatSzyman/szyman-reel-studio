@@ -1,0 +1,30 @@
+{
+  "skill_name": "brand-dna",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ustal DNA marki Demo na podstawie tych trzech pionowych klipów. Co je łączy, jak wygląda montaż, co z logo i dźwiękiem? Zapisz jeden format, który mogę wykorzystać następnym razem. Nie twórz filmu.",
+      "expected_output": "Osobna analiza trzech nagrań, czasy zmian obrazu, sprawdzenie dźwięku, jeden format z odróżnieniem dowodów od propozycji, pliki profilu.",
+      "files": ["test 1.mp4", "test 2.mp4", "test 3.mp4"],
+      "assertions": [
+        "Analizuje osobno klipy trwające 2, 3 i 4 s.",
+        "Wskazuje zmianę niebieskiego na żółty po jednej sekundzie we wszystkich trzech próbkach.",
+        "Odróżnia ton w pierwszych dwóch próbkach od braku ścieżki w trzeciej.",
+        "Podaje jeden format oraz nie przypisuje marce nieobecnego logo ani nieznanego przekazu.",
+        "Zapisuje osobno zasady wielokrotnego użytku i analizę źródeł."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Odśwież DNA mojej marki. R1 i R2 są już w profilu. Trzeci link to repost R1, a czwarty jest prywatny. Na stronie zmieniłem logo na czerwone. Od dziś chcę używać nowego znaku.",
+      "expected_output": "Zachowuje poprzednie dowody i liczbę unikalnych rolek. Aktualizuje decyzję autora, oddziela ją od obserwacji w filmach, prosi tylko o brakujący materiał i ewentualnie adres strony.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Mam trzy rolki i witrynę. Przeanalizuj każdą rolkę, zapisz wspólny styl i porównaj go z tym, co widać na stronie. Tu są trzy adresy do filmów i link do strony.",
+      "expected_output": "Analizuje wszystkie udostępnione filmy, nie liczy strony jako czwartej rolki, dokumentuje zgodności i rozbieżności, utrwala jeden profil. Gdy wiadomość nie zawiera adresów, prosi o nie.",
+      "files": []
+    }
+  ]
+}

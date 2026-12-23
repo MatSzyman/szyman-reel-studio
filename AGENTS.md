@@ -7,7 +7,7 @@
 2. Przestrzegaj instrukcji systemowych i deweloperskich, następnie wyraźnych poleceń użytkownika.
    W ramach projektu stosuj zasady studia, a w `reels/` ich szczegółowe rozwinięcie. Ten plik określa dobór skilli.
 3. Zasady studia mają pierwszeństwo przed domyślnymi ustawieniami skilli. Dla tego samego etapu
-   preferuj właściwy `szyman-*`, następnie skill specjalistyczny, na końcu ogólny.
+   preferuj właściwy skill studia (`szyman-*` lub `brand-dna`), następnie skill specjalistyczny, na końcu ogólny.
    Przy rolce o zmianach produktu zachowaj 9:16, nawet jeśli szablon przewiduje kwadrat.
 4. Jeśli dwie instrukcje tego samego poziomu wykluczają się, wybierz bardziej szczegółową dla danego zadania.
    Gdy nadal brakuje decyzji wpływającej na wynik, zapytaj o nią i kontynuuj niezależne prace.
@@ -38,6 +38,8 @@ Cały film ma jedną wspólną planszę i jeden eksport.
 
 | Polecenie lub cel | Kolejność i granice zadania |
 |---|---|
+| „Ustal DNA marki z moich rolek” | `brand-dna` → analiza każdej rolki i opcjonalnie strony → jeden format z dowodami → zapis lokalnego profilu. Przy kolejnych linkach w tej samej analizie kontynuuj bez ponownego wywołania. |
+| „Zrób rolkę według mojego DNA” | `hyperframes` → `brand-dna` do odczytu profilu → odpowiednia ścieżka produkcji. |
 | „Napisz lub popraw scenariusz rolki” | Pracuj bez skilli do pisania i przeredagowywania tekstu. Przy poprawkach zachowaj styl autora i zmieniaj tylko to, o co prosi. |
 | „Zrób rolkę edukacyjną od zera” | `hyperframes` → ustalenie tekstu, jeśli go brakuje → nagranie i czasy słów → rekomendacje, test monotonii i akceptacja planu → animacja → plansza. |
 | „Zmontuj moje zdjęcia jak w tej rolce” | `hyperframes` → `szyman-style-copy` → `hyperframes-cli` do pomiarów → własne materiały i ustalenie dźwięku → animacja → porównanie cięć przez `diff` → plansza. Oryginał służy wyłącznie do analizy. |
@@ -70,12 +72,13 @@ Cały film ma jedną wspólną planszę i jeden eksport.
   Pomiń dodatkowe pętle ocen. Weryfikację przez `verify.py` lub Whisper uruchamiaj tylko na prośbę.
   Odróżniaj ją od transkrypcji wejścia potrzebnej do napisów lub podziału rozmowy.
 
-## Mapa 40 skilli
+## Mapa 41 skilli
 
-### Studio (4)
+### Studio (5)
 
 | Skill | Kiedy go wybrać |
 |---|---|
+| `brand-dna` | Wspólny format wielu rolek, DNA marki osobistej, porównanie ze stroną, zapis, aktualizacja lub użycie profilu. |
 | `szyman-style-copy` | Przeniesienie stylu konkretnej rolki z linku lub pliku na własne treści. |
 | `szyman-karaoke-captions` | Napisy wtopione w film, podświetlanie słów, odtworzenie samych napisów z przykładu. |
 | `szyman-speaker-split` | Oznaczenie rozmówców, izolacja głosu lub wyciszenie jednej osoby. |
@@ -142,7 +145,7 @@ Kompozycję i końcowy render filmu wykonuj w HyperFrames.
 
 ## Dostępność i aktualizacja
 
-- Źródła czterech skilli studia są w `.agents/skills/szyman-*/`. Czytaj i edytuj je bezpośrednio.
+- Źródła pięciu skilli studia są w `.agents/skills/szyman-*/` i `.agents/skills/brand-dna/`. Czytaj i edytuj je bezpośrednio.
   Codex korzysta z nich po sklonowaniu repozytorium. Nie kopiuj skilli z `.claude/` do `.agents/`.
 - Dla skilli zewnętrznych sprawdź `.agents/skills/<nazwa>/SKILL.md`, następnie dostępne instalacje
   Codexa i `.claude/skills/<nazwa>/SKILL.md` w projekcie. Sam wpis w `skills-lock.json` nie potwierdza instalacji.
@@ -152,4 +155,4 @@ Kompozycję i końcowy render filmu wykonuj w HyperFrames.
 - `npm run setup:codex` służy wyłącznie do instalacji zewnętrznych skilli dla Codexa.
   `npm run setup` przygotowuje środowisko Claude Code, w tym lokalne kopie skilli studia.
 - Po zmianie zestawu porównaj mapę z kluczami `skills` w `skills-lock.json` i katalogami
-  `.agents/skills/szyman-*/`. Zaktualizuj nazwy, warunki wyboru i zależności.
+  `.agents/skills/szyman-*/` oraz `.agents/skills/brand-dna/`. Zaktualizuj nazwy, warunki wyboru i zależności.
